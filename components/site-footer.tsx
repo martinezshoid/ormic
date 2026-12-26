@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { X_URL } from '@/lib/content'
-import { BrandSeal } from './brand-seal'
+import { OrmicMark } from './brand-logos'
 import { PanelTrigger } from './panel-trigger'
 
 export function SiteFooter() {
@@ -10,13 +10,10 @@ export function SiteFooter() {
     <footer className="mx-auto mt-20 w-full max-w-[700px] px-[var(--gut)] pb-14 sm:mt-24">
       <div className="flex flex-col gap-7 border-t border-line pt-8 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <a href="#top" className="inline-flex items-center gap-3" aria-label="Ormic — back to top">
-            <BrandSeal size={34} />
-            <span className="font-serif text-[20px] font-medium leading-none tracking-[-0.015em] text-ink">
-              Ormic
-            </span>
+          <a href="#top" className="inline-flex" aria-label="Ormic — back to top">
+            <OrmicMark className="w-8 sm:w-9" />
           </a>
-          <p className="mt-3 max-w-[21em] text-[15px] leading-relaxed text-soft">
+          <p className="mt-4 max-w-[21em] text-[15px] leading-relaxed text-soft">
             An AI agent stored onchain, piece by piece, so that open weights stay open for good.
           </p>
         </div>

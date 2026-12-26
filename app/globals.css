@@ -249,20 +249,11 @@
     text-decoration-color: currentColor;
   }
 
-  /* Brand seal: the logo sits on an ivory disc, warm and quiet on dark paper */
-  .brand-seal {
-    background-color: var(--ink);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent),
-      0 30px 70px -34px rgba(0, 0, 0, 0.9);
-  }
-
-  .brand-seal img {
-    filter: sepia(0.1) brightness(0.945) saturate(1.02);
-  }
-
-  .brand-seal-spin {
-    animation: seal-spin 96s linear infinite;
+  /* Hero artwork turns on its centre, slowly and without easing */
+  .logo-spin {
+    animation: logo-spin 96s linear infinite;
+    transform-origin: center;
+    will-change: transform;
   }
 
   /* The letter */
@@ -545,7 +536,7 @@
   }
 }
 
-@keyframes seal-spin {
+@keyframes logo-spin {
   to {
     transform: rotate(360deg);
   }
@@ -588,7 +579,7 @@
   }
 
   .reveal,
-  .brand-seal-spin {
+  .logo-spin {
     animation: none !important;
   }
 

@@ -1,4 +1,4 @@
-import { BrandSeal } from './brand-seal'
+import { OrmicAgent } from './brand-logos'
 
 export function SiteHero() {
   return (
@@ -7,12 +7,8 @@ export function SiteHero() {
         Every mind starts <em className="font-light italic">small</em>
       </h1>
 
-      <div className="reveal reveal-2 mx-auto mt-9 flex justify-center sm:mt-12">
-        <BrandSeal
-          spin
-          priority
-          className="w-[58vw] max-w-[340px] min-w-[210px]"
-        />
+      <div className="reveal reveal-2 mx-auto mt-8 flex justify-center sm:mt-11">
+        <OrmicAgent spin priority className="h-[clamp(228px,31vw,332px)] w-auto" />
       </div>
 
       <p className="reveal reveal-3 mx-auto mt-10 max-w-[27em] text-balance text-[18px] leading-[1.55] text-soft sm:mt-12 sm:text-[21px]">

@@ -66,8 +66,8 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
   icons: {
-    icon: '/brand/ormic-logo.png',
-    apple: '/brand/ormic-logo.png',
+    icon: '/brand/ormic-mark.png',
+    apple: '/brand/ormic-mark.png',
   },
 }
 

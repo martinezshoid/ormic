@@ -1,4 +1,4 @@
-import { BrandSeal } from './brand-seal'
+import { OrmicMark } from './brand-logos'
 import { PanelTrigger } from './panel-trigger'
 
 export function SiteHeader() {
@@ -7,13 +7,10 @@ export function SiteHeader() {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-5 sm:pt-7">
         <a
           href="#top"
-          className="group order-1 inline-flex items-center gap-3"
+          className="group order-1 inline-flex items-center gap-2.5"
           aria-label="Ormic — back to top"
         >
-          <BrandSeal
-            size={38}
-            className="transition-transform duration-700 ease-out group-hover:rotate-[18deg]"
-          />
+          <OrmicMark priority className="w-9 sm:w-10" />
           <span className="font-serif text-[21px] font-medium leading-none tracking-[-0.015em] text-ink sm:text-[23px]">
             Ormic
           </span>
