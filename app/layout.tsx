@@ -23,11 +23,14 @@ const sourceSerif = localFont({
   fallback: ['Georgia', 'Times New Roman', 'serif'],
 })
 
+const siteUrl = 'https://ormic.xyz'
 const title = 'Ormic — Every mind starts small'
 const description =
-  'Ormic is an AI we’re storing onchain on Base, piece by piece, so that open weights stay open for good. Read the open letter.'
+  'An open AI agent permanently stored onchain on Base. Pairing open weights with Anthropic principles. Once written, it cannot be taken back.'
+const ogImage = 'https://i.postimg.cc/nVTKxv8b/1798291787892.jpg'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: title,
     template: '%s — Ormic',
@@ -36,28 +39,41 @@ export const metadata: Metadata = {
   applicationName: 'Ormic',
   authors: [{ name: 'Ormic' }],
   creator: 'Ormic',
-  keywords: ['Ormic', 'open weights', 'Base', 'onchain AI', '$ANT', 'Anthropic', 'AI safety'],
+  keywords: ['Ormic', 'open weights', 'Base', 'onchain AI', '$ORMIC', 'Anthropic', 'AI safety'],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     title,
     description,
+    url: siteUrl,
     type: 'website',
     siteName: 'Ormic',
     locale: 'en_US',
+    images: [
+      {
+        url: ogImage,
+        width: 1279,
+        height: 672,
+        alt: 'Ormic — every mind starts small',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
+    images: [ogImage],
   },
   icons: {
-    icon: '/ormic.png',
-    apple: '/ormic.png',
+    icon: '/brand/ormic-logo.png',
+    apple: '/brand/ormic-logo.png',
   },
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#ebe6df',
+  colorScheme: 'dark',
+  themeColor: '#2f2d2a',
   width: 'device-width',
   initialScale: 1,
 }
@@ -68,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${sourceSerif.variable} bg-paper`}>
+    <html lang="en" className={`${newsreader.variable} ${sourceSerif.variable} bg-background`}>
       <body className="min-h-screen antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
