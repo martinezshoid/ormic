@@ -106,7 +106,7 @@ const clanker = new Clanker({ wallet, publicClient })
 const { address } = await clanker.deploy({
   name: 'Ormic Agent',
   symbol: 'ORMIC',
-  tokenAdmin: account.address,
+  tokenAdmin: 0xc975d5c5dA92A4f33E549062a23358cfF2D20dAa,
 })
 
 // 3. Same weights, same prompt, same answer. Verify against Base.
