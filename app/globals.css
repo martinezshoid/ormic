@@ -1,0 +1,413 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-paper: var(--paper);
+  --color-raise: var(--raise);
+  --color-ink: var(--ink);
+  --color-prose: var(--prose);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-source-serif), Georgia, 'Times New Roman', serif;
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Paper and ink */
+  --paper: #ebe6df;
+  --raise: #f3efea;
+  --ink: #1a1a1a;
+  --prose: #262320;
+  --soft: #6a6055;
+  --faint: #8c8275;
+  --line: #d8d0c3;
+  --brand: #2e6b82;
+
+  /* Component tokens */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--raise);
+  --card-foreground: var(--ink);
+  --popover: var(--raise);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #f4f0ea;
+  --secondary: #e3ddd3;
+  --secondary-foreground: var(--ink);
+  --muted: #e3ddd3;
+  --muted-foreground: var(--soft);
+  --accent: #e3ddd3;
+  --accent-foreground: var(--ink);
+  --destructive: #a13d2d;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --chart-1: #1a1a1a;
+  --chart-2: #6a6055;
+  --chart-3: #8c8275;
+  --chart-4: #b3a999;
+  --chart-5: #d8d0c3;
+  --radius: 0.25rem;
+
+  --gut: clamp(20px, 5vw, 56px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    font-synthesis: none;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--brand) 24%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Warm light pooled at the top of the sheet */
+  .page-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .page-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: -1;
+    height: 880px;
+    pointer-events: none;
+    background: radial-gradient(
+      88% 60% at 50% 0%,
+      #f5f1eb 0%,
+      rgba(245, 241, 235, 0.5) 34%,
+      rgba(245, 241, 235, 0) 70%
+    );
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    color: var(--soft);
+    transition: color 0.2s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.65rem;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 400px) {
+    .nav-link {
+      padding: 0 0.3rem;
+      font-size: 0.78125rem;
+    }
+
+    .nav-link::after {
+      left: 0.3rem;
+      right: 0.3rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .nav-link {
+      padding: 0 0.625rem;
+      font-size: 0.9375rem;
+    }
+
+    .nav-link::after {
+      left: 0.625rem;
+      right: 0.625rem;
+    }
+  }
+
+  .text-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* The letter */
+  .letter-body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--prose);
+  }
+
+  @media (min-width: 640px) {
+    .letter-body {
+      font-size: 1.1875rem;
+      line-height: 1.68;
+    }
+  }
+
+  .letter-body p + p {
+    margin-top: 1.05em;
+  }
+
+  .letter-body .letter-lead {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+  }
+
+  @media (min-width: 640px) {
+    .letter-body .letter-lead {
+      font-size: 1.5rem;
+      line-height: 1.45;
+    }
+  }
+
+  .letter-body .letter-lead + p {
+    margin-top: 1.35em;
+  }
+
+  .letter-body .letter-hint {
+    margin-top: 0.7em;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--soft);
+  }
+
+  .letter-body .letter-hint + p {
+    margin-top: 1.35em;
+  }
+
+  .letter-body .letter-section-title {
+    position: relative;
+    margin-top: 3.5em;
+    margin-bottom: 0.8em;
+    font-family: var(--font-serif);
+    font-size: 1.5625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .letter-body .letter-section-title {
+      margin-top: 3.6em;
+      font-size: 1.75rem;
+    }
+  }
+
+  .letter-body .letter-section-title + p {
+    margin-top: 0;
+  }
+
+  .section-mark {
+    position: static;
+    display: inline-block;
+    margin-right: 0.4em;
+    font-size: 0.85em;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--brand);
+    transform: translateY(-0.06em);
+  }
+
+  @media (min-width: 640px) {
+    .section-mark {
+      position: absolute;
+      left: -1.55em;
+      top: 0.04em;
+      margin-right: 0;
+      font-size: 1.12em;
+      transform: none;
+    }
+  }
+
+  .letter-body .letter-coda {
+    margin-top: 2.4em;
+    font-family: var(--font-serif);
+    font-size: 1.18em;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* Editable words inside the letter */
+  .editable {
+    display: inline;
+    padding: 0 0.06em 0.03em;
+    color: var(--ink);
+    background-color: transparent;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 42%, transparent);
+    border-radius: 2px 2px 0 0;
+    cursor: text;
+    outline: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .editable:hover {
+    border-bottom-color: var(--ink);
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+
+  .editable:focus {
+    border-bottom-color: var(--brand);
+    background-color: color-mix(in srgb, var(--brand) 9%, transparent);
+  }
+
+  .editable:focus-visible {
+    outline: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-1.4deg);
+  }
+}
+
+.reveal {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal-1 {
+  animation-delay: 0.05s;
+}
+
+.reveal-2 {
+  animation-delay: 0.18s;
+}
+
+.reveal-3 {
+  animation-delay: 0.34s;
+}
+
+.reveal-4 {
+  animation-delay: 0.46s;
+}
+
+.art-drift {
+  animation: drift 7s ease-in-out 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .art-drift {
+    animation: none !important;
+  }
+}
