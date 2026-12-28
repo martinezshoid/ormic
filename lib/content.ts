@@ -1,5 +1,6 @@
 export type PanelId = 'ormic' | 'status' | 'progress' | 'privacy' | 'terms'
 
+export const ORMIC_CA = '0x65Df867Dac81a093780fA3A8564920F279BccCCC'
 export const X_URL = 'https://x.com/ormicswarm'
 export const CLANKER_SDK_URL = 'https://github.com/clanker-devco/clanker-sdk'
 export const BASE_DOCS_URL = 'https://docs.base.org'

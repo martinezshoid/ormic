@@ -18,7 +18,7 @@ type PanelMeta = {
 const PANELS: Record<PanelId, PanelMeta> = {
   ormic: {
     eyebrow: '$ORMIC',
-    title: 'Contract address coming soon.',
+    title: 'The $ORMIC contract address.',
     size: 'sm',
     body: <OrmicPanel />,
   },
