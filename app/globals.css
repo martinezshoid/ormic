@@ -293,19 +293,6 @@
     margin-top: 1.35em;
   }
 
-  .letter-body .letter-hint {
-    margin-top: 0.7em;
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    font-style: italic;
-    line-height: 1.5;
-    color: var(--soft);
-  }
-
-  .letter-body .letter-hint + p {
-    margin-top: 1.35em;
-  }
-
   .letter-body .letter-section-title {
     position: relative;
     margin-top: 3.5em;
@@ -361,35 +348,278 @@
     color: var(--ink);
   }
 
-  /* Editable words inside the letter */
-  .editable {
-    display: inline;
-    padding: 0 0.06em 0.03em;
+  /* The agent chat inside the letter */
+  .agent-chat {
+    margin: 1.4em 0 1.45em;
+    padding: clamp(18px, 3.2vw, 26px) clamp(16px, 3vw, 24px);
+    background-color: var(--sink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+
+  .agent-chat + p {
+    margin-top: 1.35em;
+  }
+
+  .agent-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 12px;
+    margin-top: 14px;
+  }
+
+  .agent-input {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 0.35rem 0.1rem 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.45;
     color: var(--ink);
     background-color: transparent;
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
     border-radius: 2px 2px 0 0;
-    cursor: text;
     outline: none;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
     transition:
       border-color 0.2s ease,
       background-color 0.2s ease;
   }
 
-  .editable:hover {
-    border-bottom-color: var(--ink);
-    background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+  .agent-input::placeholder {
+    color: var(--faint);
+    font-style: italic;
+    opacity: 1;
   }
 
-  .editable:focus {
+  .agent-input:hover {
+    border-bottom-color: color-mix(in srgb, var(--ink) 62%, transparent);
+  }
+
+  .agent-input:focus {
     border-bottom-color: var(--brand);
-    background-color: color-mix(in srgb, var(--brand) 12%, transparent);
+    background-color: color-mix(in srgb, var(--brand) 9%, transparent);
   }
 
-  .editable:focus-visible {
+  .agent-input:focus-visible {
     outline: none;
+  }
+
+  .agent-submit {
+    flex: 1 1 100%;
+    min-height: 2.35rem;
+    padding: 0 1.2rem;
+  }
+
+  .agent-submit:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .agent-submit:disabled:hover {
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+    color: var(--ink);
+  }
+
+  @media (min-width: 480px) {
+    .agent-input {
+      flex: 1 1 12rem;
+    }
+
+    .agent-submit {
+      flex: 0 0 auto;
+    }
+  }
+
+  .agent-note {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+
+  .agent-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 18px;
+    padding-left: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .agent-thread:empty {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .agent-turn {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .agent-turn + .agent-turn {
+    padding-top: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .agent-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .agent-who {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .agent-who-agent {
+    color: var(--brand);
+  }
+
+  .agent-question {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--soft);
+    overflow-wrap: anywhere;
+  }
+
+  .agent-answer {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .agent-waiting {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    font-size: 1.0625rem;
+    font-style: italic;
+    color: var(--soft);
+  }
+
+  .agent-asterisk {
+    display: inline-block;
+    font-style: normal;
+    line-height: 1;
+    color: var(--brand);
+    transform-origin: center;
+    animation: logo-spin 2.6s linear infinite;
+  }
+
+  .agent-proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--faint);
+  }
+
+  .agent-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .agent-state-dot {
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background-color: currentColor;
+  }
+
+  .agent-state[data-state='verified'] {
+    color: var(--brand);
+  }
+
+  .agent-state[data-state='failed'] {
+    color: var(--destructive);
+  }
+
+  .agent-receipt {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    min-width: 0;
+  }
+
+  .agent-receipt-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .agent-hash,
+  .agent-model {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .agent-hash {
+    color: var(--soft);
+  }
+
+  .agent-model {
+    color: var(--faint);
+  }
+
+  .agent-error {
+    font-size: 1.0625rem;
+    font-style: italic;
+    color: var(--destructive);
+  }
+
+  .agent-retry {
+    align-self: flex-start;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--soft);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .agent-retry:hover {
+    color: var(--ink);
+  }
+
+  .agent-retry:disabled {
+    opacity: 0.5;
+    cursor: default;
   }
 
   /* Panels (dialogs) */
@@ -579,7 +809,8 @@
   }
 
   .reveal,
-  .logo-spin {
+  .logo-spin,
+  .agent-asterisk {
     animation: none !important;
   }
 

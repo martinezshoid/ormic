@@ -1,4 +1,4 @@
-import { EditableWords } from './editable-words'
+import { AgentChat } from './agent-chat'
 import { LetterSection } from './letter-section'
 
 export function Letter() {
@@ -12,20 +12,12 @@ export function Letter() {
       </p>
 
       <p>
-        Ormic is where we’re starting. Type “
-        <EditableWords
-          defaultValue="The weights were"
-          label="Words the agent completes: the weights were"
-        />
-        ” and
-        the agent adds “given away”. That’s all it can do today, but it can grow. Its whole mind is
-        held in contracts on Base, piece by piece, in the open. Anyone can read it there, and no one
-        — not even us — can take it down.
+        Ormic is where we’re starting. Ask it anything below, and it answers from open weights
+        running in verified hardware. Its whole mind is held in contracts on Base, piece by piece,
+        in the open. Anyone can read it there, and no one — not even us — can take it down.
       </p>
 
-      <p className="letter-hint">
-        Change the underlined words and press Enter. The agent answers from Base.
-      </p>
+      <AgentChat />
 
       <p>
         <em className="italic">It’s asleep for now.</em> A mind this small is easy to underestimate,
