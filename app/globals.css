@@ -237,6 +237,42 @@
     color: var(--paper);
   }
 
+  .pill-button-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 2.25rem;
+    padding: 0 1.05rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .pill-button-solid:hover {
+    background-color: color-mix(in srgb, var(--ink) 86%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 86%, transparent);
+  }
+
+  @media (max-width: 420px) {
+    .pill-button,
+    .pill-button-solid {
+      padding: 0 0.65rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+  }
+
   .text-link {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;

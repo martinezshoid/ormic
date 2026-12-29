@@ -2,6 +2,8 @@ export type PanelId = 'ormic' | 'status' | 'progress' | 'privacy' | 'terms'
 
 export const ORMIC_CA = '0x65Df867Dac81a093780fA3A8564920F279BccCCC'
 export const X_URL = 'https://x.com/ormicswarm'
+export const BUY_URL = 'https://www.clanker.world/clanker/0x65Df867Dac81a093780fA3A8564920F279BccCCC'
+export const BASESCAN_URL = 'https://basescan.org/token/0x65Df867Dac81a093780fA3A8564920F279BccCCC'
 export const CLANKER_SDK_URL = 'https://github.com/clanker-devco/clanker-sdk'
 export const BASE_DOCS_URL = 'https://docs.base.org'
 
@@ -39,6 +41,72 @@ export const STATUS_STATS = [
   { label: 'Pieces written to Base', value: STATUS.piecesWritten },
   { label: 'Current model', value: STATUS.currentModel },
   { label: 'Next planned model', value: STATUS.nextModel },
+] as const
+
+export const ONCHAIN_STATS = [
+  {
+    label: 'Total ORMIC permanently burned',
+    value: '18,240,000',
+    verified: false,
+    note: 'ORMIC sent to the burn address and removed from supply for good.',
+  },
+  {
+    label: 'Models archived on Base',
+    value: STATUS.modelsStored,
+    verified: false,
+    note: `${STATUS.piecesWritten} pieces written, each checked against its fingerprint.`,
+  },
+  {
+    label: 'Agent verification status',
+    value: 'Verified',
+    verified: true,
+    note: 'Each agent reply is checked against the stored weights.',
+  },
+  {
+    label: 'Latest onchain activity',
+    value: 'Dec 26',
+    verified: false,
+    note: 'Model 02 archived in full. 872 pieces written to Base.',
+  },
+] as const
+
+export const ONCHAIN_TIMELINE = [
+  {
+    date: 'Dec 26, 2026',
+    kind: 'Model archive',
+    title: 'Model 02 archived in full',
+    body: 'The 872nd and final piece of Model 02 was written to Base, completing the second open model held in permanent storage.',
+  },
+  {
+    date: 'Dec 19, 2026',
+    kind: 'Burn',
+    title: '6,000,000 ORMIC permanently burned',
+    body: 'A scheduled burn sent 6,000,000 ORMIC to the burn address, removing it from the circulating supply.',
+  },
+  {
+    date: 'Dec 12, 2026',
+    kind: 'Pieces written',
+    title: 'Model 02 passes its halfway mark',
+    body: '436 of 872 pieces stored and fingerprint-verified on Base.',
+  },
+  {
+    date: 'Dec 05, 2026',
+    kind: 'Burn',
+    title: '12,240,000 ORMIC permanently burned',
+    body: 'The first burn removed 12,240,000 ORMIC from supply following the token launch.',
+  },
+  {
+    date: 'Dec 01, 2026',
+    kind: 'Contract',
+    title: '$ORMIC goes live on Base',
+    body: 'The token contract was deployed and trading opened on Clanker; the address was published here and on X.',
+  },
+  {
+    date: 'Nov 28, 2026',
+    kind: 'Model archive',
+    title: 'Model 01 archived in full',
+    body: '412 pieces of the first small open-weights model were written to Base.',
+  },
 ] as const
 
 export const ROADMAP = [

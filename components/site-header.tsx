@@ -1,14 +1,20 @@
+import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
+import { BUY_URL } from '@/lib/content'
 import { OrmicMark } from './brand-logos'
 import { PanelTrigger } from './panel-trigger'
 
-export function SiteHeader() {
+export function SiteHeader({ onHome = true }: { onHome?: boolean }) {
+  const homeHref = onHome ? '#top' : '/'
+  const agentHref = onHome ? '#agent' : '/#agent'
+
   return (
     <header className="relative z-20 mx-auto w-full max-w-[1120px] px-[var(--gut)]">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-5 sm:pt-7">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-5 sm:gap-x-5 sm:pt-7">
         <a
-          href="#top"
+          href={homeHref}
           className="group order-1 inline-flex items-center gap-2.5"
-          aria-label="Ormic — back to top"
+          aria-label={onHome ? 'Ormic — back to top' : 'Ormic — home'}
         >
           <OrmicMark priority className="w-9 sm:w-10" />
           <span className="font-serif text-[21px] font-medium leading-none tracking-[-0.015em] text-ink sm:text-[23px]">
@@ -18,7 +24,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="order-3 flex w-full items-center justify-end gap-0.5 sm:order-2 sm:ml-auto sm:w-auto"
+          className="order-3 flex w-full items-center justify-end gap-0.5 lg:order-2 lg:ml-auto lg:w-auto"
         >
           <PanelTrigger
             panel="status"
@@ -28,14 +34,33 @@ export function SiteHeader() {
             <span className="sm:hidden">How far along</span>
             <span className="hidden sm:inline">How far along the agent is</span>
           </PanelTrigger>
-          <a href="#agent" className="nav-link">
+          <a href={agentHref} className="nav-link">
             Agent
           </a>
+          <Link
+            href="/onchain-progress"
+            className="nav-link"
+            aria-current={onHome ? undefined : 'page'}
+          >
+            Onchain Progress
+          </Link>
         </nav>
 
-        <PanelTrigger panel="ormic" className="pill-button order-2 sm:order-3">
-          $ORMIC
-        </PanelTrigger>
+        <div className="order-2 flex items-center gap-1.5 lg:order-3 lg:gap-2">
+          <PanelTrigger panel="ormic" className="pill-button">
+            $ORMIC
+          </PanelTrigger>
+          <a
+            href={BUY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-button-solid"
+          >
+            Buy $ORMIC
+            <ArrowUpRight className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
       </div>
     </header>
   )
