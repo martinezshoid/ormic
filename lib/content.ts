@@ -4,6 +4,8 @@ export const ORMIC_CA = '0x65Df867Dac81a093780fA3A8564920F279BccCCC'
 export const X_URL = 'https://x.com/ormicswarm'
 export const BUY_URL = 'https://www.clanker.world/clanker/0x65Df867Dac81a093780fA3A8564920F279BccCCC'
 export const BASESCAN_URL = 'https://basescan.org/token/0x65Df867Dac81a093780fA3A8564920F279BccCCC'
+export const CHART_URL =
+  'https://www.geckoterminal.com/id/base/pools/0xf065ace39c986455cc6e25ddf5c243b8f89c27597745456787ac8874de9acd65'
 export const CLANKER_SDK_URL = 'https://github.com/clanker-devco/clanker-sdk'
 export const BASE_DOCS_URL = 'https://docs.base.org'
 

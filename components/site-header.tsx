@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import { BUY_URL } from '@/lib/content'
+import { BUY_URL, CHART_URL } from '@/lib/content'
 import { OrmicMark } from './brand-logos'
 import { PanelTrigger } from './panel-trigger'
 
@@ -50,6 +50,15 @@ export function SiteHeader({ onHome = true }: { onHome?: boolean }) {
           <PanelTrigger panel="ormic" className="pill-button">
             $ORMIC
           </PanelTrigger>
+          <a
+            href={CHART_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-button no-underline"
+          >
+            Chart
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
           <a
             href={BUY_URL}
             target="_blank"
