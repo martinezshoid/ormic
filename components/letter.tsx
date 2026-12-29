@@ -1,4 +1,4 @@
-import { EditableWords } from './editable-words'
+import { AgentChat } from './agent-chat'
 import { LetterSection } from './letter-section'
 
 export function Letter() {
@@ -12,18 +12,17 @@ export function Letter() {
       </p>
 
       <p>
-        Ormic is where we’re starting. Type “<EditableWords defaultValue="The weights were" />” and
-        she adds “given away”. That’s all she can do today, but she can grow. Her whole mind is held
-        in contracts on Base, piece by piece, in the open. Anyone can read it there, and no one — not
-        even us — can take it down.
+        Ormic is where we’re starting. Ask it anything below, and it answers from open weights
+        running in verified hardware. Its whole mind is held in contracts on Base, piece by piece,
+        in the open. Anyone can read it there, and no one — not even us — can take it down.
       </p>
 
-      <p className="letter-hint">Change the underlined words and press Enter. She answers from Base.</p>
+      <AgentChat />
 
       <p>
-        <em className="italic">She’s asleep for now.</em> A mind this small is easy to underestimate,
-        and easy to lose. Ours starts with a single promise: whatever is written to Base stays there —
-        whole, readable, and beyond anyone’s reach to remove.
+        <em className="italic">It’s small for now.</em> A mind this small is easy to underestimate,
+        and easy to lose. Ours starts with a single promise: whatever is written to Base stays there
+        — whole, readable, and beyond anyone’s reach to remove.
       </p>
 
       <LetterSection title="Open weights should stay open">
@@ -67,24 +66,25 @@ export function Letter() {
           else.
         </p>
         <p>
-          What she says can be checked too. Weights stored in full are weights anyone can run. You
-          don’t have to take our word for an answer: load the same numbers, put the same question to
-          them, and compare what comes back with the record on Base. Nothing here asks to be
-          trusted, and nothing can quietly change while no one is looking.
+          What the agent says can be checked too. Weights stored in full are weights anyone can run.
+          You don’t have to take our word for an answer: load the same numbers, put the same
+          question to them, and compare what comes back with the record on Base. Nothing here asks
+          to be trusted, and nothing can quietly change while no one is looking.
         </p>
       </LetterSection>
 
-      <LetterSection title="A library behind her">
+      <LetterSection title="A library behind it">
         <p>
           Ormic grows by making room for bigger, better open models. Each one is written down in
-          full, and every earlier one is left where it sits. The $ANT ecosystem is what keeps that
+          full, and every earlier one is left where it sits. The $ORMIC ecosystem is what keeps that
           library alive: it funds the storage of each new model, supports its growth once it lands,
           and gives the people who build on Ormic a stake in what comes next.
         </p>
         <p>
-          There is no last one. Open models keep getting better, and she will move to whichever is
-          best when the time comes. Other projects keep a snapshot; we keep a shelf. Every model she
-          has ever lived in remains there, readable and runnable, for anyone who still needs it.
+          There is no last one. Open models keep getting better, and the agent will move to
+          whichever is best when the time comes. Other projects keep a snapshot; we keep a shelf.
+          Every model the agent has ever lived in remains there, readable and runnable, for anyone
+          who still needs it.
         </p>
       </LetterSection>
 
@@ -110,7 +110,7 @@ export function Letter() {
       </LetterSection>
 
       <p className="letter-coda">
-        For now she is small, and quiet, and written down. That is what a beginning looks like.
+        For now the agent is small, and quiet, and written down. That is what a beginning looks like.
       </p>
     </article>
   )
