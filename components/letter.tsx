@@ -20,7 +20,7 @@ export function Letter() {
       <AgentChat />
 
       <p>
-        <em className="italic">It’s asleep for now.</em> A mind this small is easy to underestimate,
+        <em className="italic">It’s small for now.</em> A mind this small is easy to underestimate,
         and easy to lose. Ours starts with a single promise: whatever is written to Base stays there
         — whole, readable, and beyond anyone’s reach to remove.
       </p>
