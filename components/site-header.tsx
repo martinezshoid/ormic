@@ -46,7 +46,7 @@ export function SiteHeader({ onHome = true }: { onHome?: boolean }) {
           </Link>
         </nav>
 
-        <div className="order-2 flex items-center gap-1.5 lg:order-3 lg:gap-2">
+        <div className="order-2 ml-auto flex items-center gap-1.5 lg:order-3 lg:gap-2">
           <PanelTrigger panel="ormic" className="pill-button">
             $ORMIC
           </PanelTrigger>
