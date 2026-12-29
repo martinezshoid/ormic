@@ -707,6 +707,55 @@
     color: var(--faint);
   }
 
+  .agent-keldrin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+
+  .agent-keldrin-dot {
+    flex: none;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background-color: var(--faint);
+  }
+
+  .agent-keldrin[data-state='all_checks_passed'] .agent-keldrin-dot {
+    background-color: var(--brand);
+  }
+
+  .agent-keldrin[data-state='review_required'] .agent-keldrin-dot {
+    background-color: var(--soft);
+  }
+
+  .agent-keldrin[data-state='verification_failed'] .agent-keldrin-dot,
+  .agent-keldrin[data-state='insufficient_information'] .agent-keldrin-dot,
+  .agent-keldrin[data-state='unavailable'] .agent-keldrin-dot,
+  .agent-keldrin[data-state='not_tracked'] .agent-keldrin-dot,
+  .agent-keldrin[data-state='ambiguous'] .agent-keldrin-dot {
+    background-color: var(--destructive);
+  }
+
+  .agent-keldrin-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .agent-keldrin-detail {
+    color: var(--faint);
+    overflow-wrap: anywhere;
+  }
+
   .agent-error {
     font-size: 1.0625rem;
     font-style: italic;

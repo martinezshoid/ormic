@@ -8,9 +8,11 @@ import {
   type AgentErrorBody,
   type AgentErrorCode,
   type AgentHistoryMessage,
+  type AgentKeldrinReport,
   type AgentReply,
 } from '@/lib/agent'
 import { ORMIC_CA } from '@/lib/content'
+import { checkKeldrinAsset, detectKeldrinIntent, generalKeldrinPrompt } from '@/lib/keldrin'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -204,10 +206,28 @@ export async function POST(request: Request) {
 
   try {
     const startedAt = Date.now()
+    let keldrin: AgentKeldrinReport | null = null
+    let guidance = ''
+
+    // Only stock questions reach keldrin, so ordinary questions skip the extra call entirely.
+    const keldrinIntent = detectKeldrinIntent(question)
+    if (keldrinIntent.kind === 'asset') {
+      const outcome = await checkKeldrinAsset(keldrinIntent.query)
+      keldrin = outcome.report
+      guidance = outcome.prompt
+      console.log(
+        '[agent] keldrin',
+        keldrin.status,
+        `in ${Date.now() - startedAt}ms`,
+      )
+    } else if (keldrinIntent.kind === 'general') {
+      guidance = generalKeldrinPrompt()
+    }
+
     const completion = await agent.chat.completions.create(
       {
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system', content: guidance ? `${SYSTEM_PROMPT}\n\n${guidance}` : SYSTEM_PROMPT },
           ...readHistory(history),
           { role: 'user', content: question },
         ],
@@ -227,13 +247,15 @@ export async function POST(request: Request) {
       model: completion.model ?? null,
       receiptHash: completion.r0.receipt?.receiptHash ?? null,
       freeLeft: remainingFree(),
+      keldrin,
     }
 
-    // Model, verification and timing only: the conversation itself is never logged.
+    // Model, verification, keldrin status and timing only: the conversation itself is never logged.
     console.log(
       '[agent] answered',
       payload.model ?? 'unknown model',
       `verification=${payload.verification}`,
+      `keldrin=${payload.keldrin?.status ?? 'none'}`,
       `in ${Date.now() - startedAt}ms`,
     )
 

@@ -5,6 +5,7 @@ import {
   AGENT_FREE_TIER_MESSAGE,
   AGENT_MAX_HISTORY,
   AGENT_MAX_MESSAGE,
+  parseKeldrinReport,
   type AgentErrorCode,
   type AgentHistoryMessage,
   type AgentReply,
@@ -30,8 +31,38 @@ const VERIFICATION_LABELS: Record<string, string> = {
   demo: 'Demo',
 }
 
+const KELDRIN_STATUS_LABELS: Record<string, string> = {
+  all_checks_passed: 'All checks passed',
+  review_required: 'Review required',
+  insufficient_information: 'Insufficient information',
+  verification_failed: 'Verification failed',
+  unavailable: 'Check unavailable',
+  not_tracked: 'Token not tracked',
+  ambiguous: 'Symbol ambiguous',
+}
+
 function verificationLabel(state: string) {
   return VERIFICATION_LABELS[state] ?? state
+}
+
+function keldrinStatusLabel(status: string) {
+  return KELDRIN_STATUS_LABELS[status] ?? 'Check recorded'
+}
+
+function formatCheckedAt(value: string | null) {
+  if (!value) return null
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return null
+  const stamp = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC',
+  }).format(date)
+  return `${stamp} UTC`
 }
 
 function canRetry(code?: AgentErrorCode) {
@@ -113,6 +144,7 @@ export function AgentChat() {
           model: typeof data.model === 'string' ? data.model : null,
           receiptHash: typeof data.receiptHash === 'string' ? data.receiptHash : null,
           freeLeft: typeof data.freeLeft === 'number' ? data.freeLeft : null,
+          keldrin: parseKeldrinReport(data.keldrin),
         },
       })
     } catch (error) {
@@ -273,6 +305,21 @@ export function AgentChat() {
                       <span className="agent-model">{turn.answer.model}</span>
                     )}
                   </div>
+                  {turn.answer.keldrin && (
+                    <div className="agent-keldrin" data-state={turn.answer.keldrin.status}>
+                      <span aria-hidden="true" className="agent-keldrin-dot" />
+                      <span className="agent-keldrin-label">Checked with Keldrin</span>
+                      <span className="agent-keldrin-detail">
+                        {[
+                          turn.answer.keldrin.symbol,
+                          keldrinStatusLabel(turn.answer.keldrin.status),
+                          formatCheckedAt(turn.answer.keldrin.checkedAt),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                    </div>
+                  )}
                 </>
               )}
 
